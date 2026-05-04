@@ -27,11 +27,16 @@ const poppins = Poppins({
 
 type Locale = (typeof routing.locales)[number];
 
+const defaultSiteUrl = "https://ondm.com";
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    (process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl).replace(/\/$/, ""),
+  ),
   title: {
     default: "ON DM | Digital Solutions Agency",
     template: "%s | ON DM",
@@ -43,6 +48,23 @@ export const metadata: Metadata = {
     description:
       "ON DM - Digital solutions agency serving Egypt, Saudi Arabia, UAE.",
     type: "website",
+    siteName: "ON DM",
+    locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 800,
+        height: 800,
+        alt: "ON DM",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ON DM | Digital Solutions Agency",
+    description:
+      "ON DM - Digital solutions agency serving Egypt, Saudi Arabia, UAE.",
+    images: ["/og-image.png"],
   },
 };
 

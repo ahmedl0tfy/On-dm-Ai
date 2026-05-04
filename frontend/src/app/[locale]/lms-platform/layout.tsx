@@ -16,9 +16,9 @@ export async function generateMetadata({
 }: LayoutProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "lmsPlatform" });
-  const base =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "http://localhost:3000";
+  const base = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://ondm.com"
+  ).replace(/\/$/, "");
 
   return {
     metadataBase: new URL(base),
@@ -38,6 +38,22 @@ export async function generateMetadata({
     openGraph: {
       title: t("meta.title"),
       description: t("meta.description"),
+      type: "website",
+      siteName: "ON DM",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 800,
+          height: 800,
+          alt: "ON DM",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("meta.title"),
+      description: t("meta.description"),
+      images: ["/og-image.png"],
     },
   };
 }
